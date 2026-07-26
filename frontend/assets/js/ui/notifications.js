@@ -27,8 +27,10 @@ export const notificationsStore = {
 export function updateBadge() {
   const notifDot = document.getElementById("notif-dot");
   if (!notifDot) return;
-  notifDot.textContent = notificationsStore.unreadCount;
-  notifDot.hidden = notificationsStore.unreadCount <= 0;
+  const count = notificationsStore.unreadCount;
+  notifDot.textContent = count;
+  notifDot.setAttribute("data-value", count);
+  notifDot.hidden = count <= 0;
 }
 
 export function markNotifRead(notif) {

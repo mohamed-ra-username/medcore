@@ -40,7 +40,7 @@ export const PATIENT_COLUMNS = [
   },
   {
     key: "status",
-    render: (p) => `<span class="chip chip-${p.status || 'unknown'}">${chip(p.status || 'unknown')}</span>`,
+    render: (p) => `<span class="chip chip-${p.status || 'unknown'}" data-status="${p.status || 'unknown'}">${chip(p.status || 'unknown')}</span>`,
     class: "status-cell"
   }
 ];
@@ -62,15 +62,15 @@ export const CLAIM_COLUMNS = [
   },
   {
     key: "status",
-    render: (c) => `<span class="chip chip-${c.status || 'pending'}">${chip(c.status || 'pending')}</span>`
+    render: (c) => `<span class="chip chip-${c.status || 'pending'}" data-status="${c.status || 'pending'}">${chip(c.status || 'pending')}</span>`
   },
   {
     header: "Actions",
     render: (c) => {
       const status = c.status || 'pending';
       return status === "pending" ?
-        `<button class="act-approve" data-action="approve">Approve</button> <button class="act-reject" data-action="reject">Reject</button>` :
-        `<button class="act-hold" data-action="hold">Hold</button>`;
+        `<button class="act-approve" data-action="approve" data-langid="approve">${t("approve")}</button> <button class="act-reject" data-action="reject" data-langid="reject">${t("reject")}</button>` :
+        `<button class="act-hold" data-action="hold" data-langid="hold">${t("hold")}</button>`;
     },
     class: "act-cell"
   }
@@ -97,13 +97,13 @@ export const APPROVAL_COLUMNS = [
   },
   {
     key: "status",
-    render: (a) => `<span class="chip chip-${a.status || 'pending'}">${chip(a.status || 'pending')}</span>`
+    render: (a) => `<span class="chip chip-${a.status || 'pending'}" data-status="${a.status || 'pending'}">${chip(a.status || 'pending')}</span>`
   },
   {
     header: "Actions",
     render: (a) => {
       const status = a.status || 'pending';
-      return status === "pending" ? `<button class="act-review" data-action="review">Review</button>` : '';
+      return status === "pending" ? `<button class="act-review" data-action="review" data-langid="review">${t("review")}</button>` : '';
     }
   }
 ];
@@ -132,7 +132,7 @@ export const APPT_COLUMNS = [
   },
   {
     key: "status",
-    render: (a) => `<span class="chip chip-${a.status || 'unknown'}">${chip(a.status || 'unknown')}</span>`
+    render: (a) => `<span class="chip chip-${a.status || 'unknown'}" data-status="${a.status || 'unknown'}">${chip(a.status || 'unknown')}</span>`
   }
 ];
 
@@ -153,7 +153,7 @@ export const BILLING_COLUMNS = [
   },
   {
     key: "status",
-    render: (v) => `<span class="chip chip-${v.status || 'pending'}">${chip(v.status || 'pending')}</span>`
+    render: (v) => `<span class="chip chip-${v.status || 'pending'}" data-status="${v.status || 'pending'}">${chip(v.status || 'pending')}</span>`
   }
 ];
 
@@ -204,7 +204,7 @@ export function drawCompanyRow(c) {
       <div class="cc-header">
         <div class="cc-logo" style="background:${c.color || '#eee'}">${c.init || 'CO'}</div>
         <div style="flex:1"><div class="cc-name">${name}</div><div class="cc-type">${type}</div></div>
-        <span class="chip ${c.status === "expiring" ? "chip-expiring" : "chip-active"}">${chip(c.status || 'active')}</span>
+        <span class="chip ${c.status === "expiring" ? "chip-expiring" : "chip-active"}" data-status="${c.status || 'active'}">${chip(c.status || 'active')}</span>
       </div>
       <div class="cc-row">
         <div class="cc-kpi"><div class="cc-kpi-val dyn-num" data-col="claims">${Utils.formatNumber(claims)}</div><div class="cc-kpi-lbl">${t("claims")}</div></div>
@@ -346,9 +346,9 @@ export function renderClaims(list) {
       "data-status": c.status || "pending"
     }),
     actions: {
-      approve: (id, btn) => { btn.disabled = true; if (window.setStatus) window.setStatus(btn, 'approved'); },
-      reject: (id, btn) => { btn.disabled = true; if (window.setStatus) window.setStatus(btn, 'rejected'); },
-      hold: (id, btn) => { btn.disabled = true; if (window.setStatus) window.setStatus(btn, 'pending'); }
+      approve: (id, btn) => { btn.disabled = true; window.setStatus(btn, 'approved') },
+      reject: (id, btn) => { btn.disabled = true; window.setStatus(btn, 'rejected') },
+      hold: (id, btn) => { btn.disabled = true; window.setStatus(btn, 'pending') }
     }
   });
 }
@@ -373,7 +373,7 @@ export function renderCompanies(list) {
         <div class="cc-header">
           <div class="cc-logo" style="background:${c.color || '#eee'}">${c.init || 'CO'}</div>
           <div style="flex:1"><div class="cc-name">${c.name || 'N/A'}</div><div class="cc-type">${c.type || 'N/A'}</div></div>
-          <span class="chip ${c.status === "expiring" ? "chip-expiring" : "chip-active"}">${chip(c.status || 'active')}</span>
+          <span class="chip ${c.status === "expiring" ? "chip-expiring" : "chip-active"}" data-status="${c.status || 'active'}">${chip(c.status || 'active')}</span>
         </div>
         <div class="cc-row">
           <div class="cc-kpi"><div class="cc-kpi-val dyn-num" data-col="claims">${Utils.formatNumber(c.claims || 0)}</div><div class="cc-kpi-lbl">${t("claims")}</div></div>

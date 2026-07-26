@@ -8,7 +8,7 @@
 export const Utils = {
     // Single Source of Truth
     get locale() {
-        return localStorage.getItem("locale") ?? "en-US";
+        return localStorage.getItem("locale") ?? navigator.language ?? "en-US";
     },
 
     // Derived from locale (e.g. "ar" or "en")
@@ -199,7 +199,7 @@ export function syncList(parentEl, list, {
                 if (cell) {
                     const rawVal = col.render ? col.render(item) : resolvePath(item, col.key);
                     const freshContent = col.render ? rawVal : escapeHTML(rawVal);
-                    
+
                     if (cell.innerHTML !== freshContent) {
                         cell.innerHTML = freshContent; // Surgical DOM edit!
                     }
@@ -209,7 +209,7 @@ export function syncList(parentEl, list, {
             // Row is new: Build element in memory
             const tr = document.createElement("tr");
             tr.setAttribute("data-key", key);
-            
+
             const attrs = rowAttrs(item);
             Object.entries(attrs).forEach(([attr, val]) => tr.setAttribute(attr, val));
 

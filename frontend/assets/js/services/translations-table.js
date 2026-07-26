@@ -190,7 +190,7 @@ export const T = {
 
     // Values used dynamically inside Javascript loops
     "chips": { "active": "Active", "done": "Done", "pending": "Pending", "approved": "Approved", "rejected": "Rejected", "expiring": "Expiring" },
-    "approve": "Approve", "reject": "Reject", "view": "View",
+    "approve": "Approve", "reject": "Reject", "view": "View", "hold": "Hold", "review": "Review",
     "claims": "Claims", "expires": "Expires", "limit": "Limit EGP", "noPending": "No pending approvals"
   },
 
@@ -384,7 +384,7 @@ export const T = {
     "invalid-doctor": "الرجاء اختيار طبيب",
     // Values used dynamically inside Javascript loops
     "chips": { "active": "نشط", "done": "مكتمل", "pending": "انتظار", "approved": "معتمد", "rejected": "مرفوض", "expiring": "ينتهي قريباً" },
-    "approve": "اعتماد", "reject": "رفض", "view": "عرض",
+    "approve": "اعتماد", "reject": "رفض", "view": "عرض", "hold": "تعليق", "review": "مراجعة",
     "claims": "مطالبات", "expires": "صلاحية", "limit": "السقف (ج.م)", "noPending": "لا توجد موافقات معلقة"
 
   }

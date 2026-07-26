@@ -146,11 +146,22 @@ export function selectRole(card) {
   if (radio) radio.checked = true;
 }
 
-export function togglePass(inputId, btn) {
+export function TogglePassHidden(inputId, btn) {
   const inp = document.getElementById(inputId);
-  if (inp) inp.type = inp.type === "password" ? "text" : "password";
-}
+  if (inp) {
+    const svg = btn.children[0];
+    if (inp.type === "password") {
+      inp.type = "text";
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+    } else {
+      inp.type = "password";
+      svg.setAttribute("stroke", "none")
+      svg.setAttribute("fill", "var(--password-icon)");
 
+    }
+  }
+}
 export function checkStrength(val) {
   let score = -1;
   if (val.length >= 8) score++;

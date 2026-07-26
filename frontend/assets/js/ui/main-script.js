@@ -308,16 +308,18 @@ export function viewPatient(id) {
 export async function setStatus(target, status) {
   const row = target.closest("tr");
   const id = row?.dataset.key || row?.dataset.id;
-  if (!id) return;
+  if (!id) {console.error("Invalid claim ID:", id);return};
 
   const res = await PUTRequest(`/claims/${id}/status/`, { status });
 
   if (res && res.success) {
-    const claim = Medcore.state.claims.find(c => c.id === id);
-    if (claim) {
-      claim.status = status;
-      Medcore.state.claims = [...Medcore.state.claims]; // Reactively update UI
-    }
+    const updatedClaims = Medcore.state.claims.map(c => {
+      if (c.id === id) {
+        return { ...c, status: status };
+      }
+      return c;
+    });
+    Medcore.state.claims = updatedClaims; // Reactively updates UI and recalculates stats
   } else {
     alert("Failed to update status: " + (res?.error || "Server Error"));
     target.disabled = false;

@@ -5,7 +5,7 @@ import {
   switchTab,
   switchTabByName,
   selectRole,
-  togglePass,
+  TogglePassHidden,
   checkStrength
 } from '../ui/auth-controller.js';
 import { toggleLang, applyLang } from '../services/translation.js';
@@ -17,7 +17,7 @@ window.toggleView = toggleView;
 window.switchTab = switchTab;
 window.switchTabByName = switchTabByName;
 window.selectRole = selectRole;
-window.togglePass = togglePass;
+window.TogglePassHidden = TogglePassHidden;
 window.checkStrength = checkStrength;
 window.toggleLang = toggleLang;
 

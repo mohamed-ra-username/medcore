@@ -47,7 +47,7 @@ export function applyLang() {
 
   // 1. Numbers (Cards, Badges, Table Cells)
   document.querySelectorAll('.stat-val, .sb-val, .badge, .dyn-num').forEach(el => {
-    const rawData = el.getAttribute('data-value');
+    const rawData = el.getAttribute('data-value') || el.textContent.trim();
     if (!rawData || rawData === "." || rawData === "-" || rawData === "N/A") return;
 
     const rawNumber = parseInt(rawData, 10);
@@ -58,15 +58,22 @@ export function applyLang() {
 
   // 2. Dates (Table Cells)
   document.querySelectorAll('.dyn-date').forEach(el => {
-    const rawDate = el.getAttribute('data-value');
+    const rawDate = el.getAttribute('data-value') || el.textContent.trim();
     if (rawDate && rawDate !== "." && rawDate !== "-" && rawDate !== "N/A") {
       el.textContent = Utils.formatDate(rawDate);
+    }
+  });
+  document.querySelectorAll('.chip[data-status]').forEach(el => {
+    const statusKey = el.getAttribute('data-status');
+    const translation = dictionary.chips[statusKey];
+    if (translation) {
+      el.textContent = translation;
     }
   });
 
   // 3. Bilingual Text (Names, Roles)
   document.querySelectorAll('.dyn-text').forEach(el => {
-    const text = el.getAttribute(`data-${Utils.lang}`);
+    const text = el.getAttribute(`data-${Utils.lang}`) ;
     if (text) el.textContent = text;
   });
 }

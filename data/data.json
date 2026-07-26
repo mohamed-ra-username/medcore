@@ -220,7 +220,7 @@
             "amount": 10,
             "date": "0001-01-01",
             "notes": "check up",
-            "status": "approved",
+            "status": "pending",
             "id": "c992aed4-8f79-4a99-a76b-295962638094"
         },
         {
@@ -229,7 +229,7 @@
             "ins": "Misr Insurance",
             "amount": 3200,
             "date": "May 4",
-            "status": "rejected"
+            "status": "pending"
         },
         {
             "id": "CLM-2404",
@@ -245,7 +245,7 @@
             "ins": "MetLife Egypt",
             "amount": 5600,
             "date": "May 3",
-            "status": "rejected"
+            "status": "pending"
         },
         {
             "id": "CLM-2402",
@@ -253,7 +253,7 @@
             "ins": "Allianz Egypt",
             "amount": 2100,
             "date": "May 3",
-            "status": "rejected"
+            "status": "approved"
         },
         {
             "id": "CLM-2401",
@@ -261,7 +261,7 @@
             "ins": "GlobeMed",
             "amount": 4300,
             "date": "May 2",
-            "status": "pending"
+            "status": "rejected"
         },
         {
             "id": "CLM-2400",
@@ -269,7 +269,7 @@
             "ins": "Misr Insurance",
             "amount": 900,
             "date": "May 2",
-            "status": "pending"
+            "status": "rejected"
         },
         {
             "id": "CLM-2399",
@@ -285,7 +285,7 @@
             "ins": "Solidarity",
             "amount": 1500,
             "date": "Apr 30",
-            "status": "approved"
+            "status": "pending"
         }
     ],
     "approvalsData": [
