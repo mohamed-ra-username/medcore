@@ -164,6 +164,7 @@ export const T = {
     "lbl-schedule": "Schedule",
     "lbl-time": "Time",
     "lbl-type": "Type",
+    "lbl-co-type": "Type",
 
     "privacy-policy": "Privacy Policy", "terms-service": "Terms of Service",
     // extra
@@ -361,6 +362,7 @@ export const T = {
     "lbl-schedule": "الجدول",
     "lbl-time": "الوقت",
     "lbl-type": "نوع الزيارة",
+    "lbl-co-type": "النوع",
     "new-account": "حساب جديد",
     "have-account": "هل لديك حساب؟",
     "no-account": "ليس لديك حساب؟",

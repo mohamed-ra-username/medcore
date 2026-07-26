@@ -354,7 +354,23 @@
               <span class="card-title" data-langId="ins-card-title">All Companies</span>
               <button onclick="toggleEditMode()" class="btn-toggle-edit" data-langId="edit">Edit</button>
             </div>
-            <div class="company-grid" id="company-grid"></div>
+            <div class="tbl-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-langId="m-coname">Company Name</th>
+                    <th data-langId="lbl-co-type">Type</th>
+                    <th data-langId="limit">Limit EGP</th>
+                    <th data-langId="claims">Claims</th>
+                    <th data-langId="expires">Expires</th>
+                    <th data-langId="lbl-status">Status</th>
+                  </tr>
+                </thead>
+                <tbody id="companies-tbody">
+                  <!-- Dynamic rows populated via renderCompanies -->
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 

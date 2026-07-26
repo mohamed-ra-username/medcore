@@ -353,54 +353,56 @@ export function renderClaims(list) {
   });
 }
 
+export const COMPANY_COLUMNS = [
+  {
+    key: "name",
+    render: (c) => {
+      const name = Utils.lang === "ar" && c.arName ? c.arName : c.name;
+      return `<div class="td-name"><div class="mini-avatar" style="background:${c.color || '#eee'}">${c.init || 'CO'}</div>${name}</div>`;
+    }
+  },
+  {
+    key: "type",
+    render: (c) => t(c.type)
+  },
+  {
+    key: "limit",
+    render: (c) => Utils.formatNumber(c.limit || 0),
+    class: "dyn-num",
+    style: "font-weight:600"
+  },
+  {
+    key: "claims",
+    render: (c) => Utils.formatNumber(c.claims || 0),
+    class: "dyn-num"
+  },
+  {
+    key: "end",
+    render: (c) => c.end ? Utils.formatDate(c.end) : 'N/A',
+    class: "dyn-date"
+  },
+  {
+    key: "status",
+    render: (c) => `<span class="chip ${c.status === "expiring" ? "chip-expiring" : "chip-active"}" data-status="${c.status || 'active'}">${chip(c.status || 'active')}</span>`
+  }
+];
+
 export function renderCompanies(list) {
   if (list === undefined || list === null) return;
   if (!Array.isArray(list)) return;
-  const parent = document.getElementById("company-grid");
-  if (!parent) return;
+  const tb = document.getElementById("companies-tbody");
+  if (!tb) return;
   if (list.length === 0) {
-    parent.innerHTML = `<div style="text-align:center; grid-column: 1/-1; padding: 40px; color: var(--muted)">No companies found.</div>`;
+    tb.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 40px; color: var(--muted)">No companies found.</td></tr>`;
     return;
   }
 
-  syncList(parent, list, {
+  syncList(tb, list, {
     getKey: (c) => c.id,
-    createEl: (c) => {
-      const card = document.createElement("div");
-      card.className = "company-card";
-      card.setAttribute("data-status", c.status || "active");
-      card.innerHTML = `
-        <div class="cc-header">
-          <div class="cc-logo" style="background:${c.color || '#eee'}">${c.init || 'CO'}</div>
-          <div style="flex:1"><div class="cc-name">${c.name || 'N/A'}</div><div class="cc-type">${c.type || 'N/A'}</div></div>
-          <span class="chip ${c.status === "expiring" ? "chip-expiring" : "chip-active"}" data-status="${c.status || 'active'}">${chip(c.status || 'active')}</span>
-        </div>
-        <div class="cc-row">
-          <div class="cc-kpi"><div class="cc-kpi-val dyn-num" data-col="claims">${Utils.formatNumber(c.claims || 0)}</div><div class="cc-kpi-lbl">${t("claims")}</div></div>
-          <div class="cc-kpi"><div class="cc-kpi-val dyn-num" data-col="limit">${Utils.formatNumber(c.limit || 0)}</div><div class="cc-kpi-lbl">${t("limit")}</div></div>
-          <div class="cc-kpi"><div class="cc-kpi-val dyn-date" data-col="expires" style="color:${c.status === "expiring" ? "#E65100" : "var(--teal)"}">${c.end ? Utils.formatDate(c.end) : 'N/A'}</div><div class="cc-kpi-lbl">${t("expires")}</div></div>
-        </div>`;
-      return card;
-    },
-    updateEl: (card, c) => {
-      card.setAttribute("data-status", c.status || "active");
-      const chipEl = card.querySelector(".cc-header .chip");
-      if (chipEl) {
-        chipEl.className = `chip ${c.status === "expiring" ? "chip-expiring" : "chip-active"}`;
-        chipEl.textContent = chip(c.status || 'active');
-      }
-      const claimsEl = card.querySelector('[data-col="claims"]');
-      if (claimsEl) claimsEl.textContent = Utils.formatNumber(c.claims || 0);
-
-      const limitEl = card.querySelector('[data-col="limit"]');
-      if (limitEl) limitEl.textContent = Utils.formatNumber(c.limit || 0);
-
-      const expiresEl = card.querySelector('[data-col="expires"]');
-      if (expiresEl) {
-        expiresEl.textContent = c.end ? Utils.formatDate(c.end) : 'N/A';
-        expiresEl.style.color = c.status === "expiring" ? "#E65100" : "var(--teal)";
-      }
-    }
+    columns: COMPANY_COLUMNS,
+    rowAttrs: (c) => ({
+      "data-status": c.status || "active"
+    })
   });
 }
 
