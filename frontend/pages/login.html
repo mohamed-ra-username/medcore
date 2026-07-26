@@ -70,15 +70,21 @@
     <div class="panel-right">
 
       <div class="lang-wrap">
-        <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 العربية</button>
+        <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐
+          <div data-langId="langBtn">
+            العربية
+          </div>
+        </button>
       </div>
 
       <div class="panel-right-inner">
 
         <!-- TAB SWITCHER -->
         <div class="auth-tabs" id="auth-tabs">
-          <button class="auth-tab active" onclick="switchTab('login',this)" id="tab-login">Sign In</button>
-          <button class="auth-tab" onclick="switchTab('register',this)" id="tab-register">Create Account</button>
+          <button class="auth-tab active" onclick="switchTab('login',this)" id="tab-login" data-langId="signin">Sign
+            In</button>
+          <button class="auth-tab" onclick="switchTab('register',this)" id="tab-register"
+            data-langId="create-account">Create Account</button>
         </div>
 
         <!-- ══ LOGIN FORM ══ -->
@@ -87,13 +93,14 @@
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
               <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7z" />
             </svg>
-            <span id="badge-login">Secure Access</span>
+            <span id="badge-login" data-langId="secure-access">Secure Access</span>
           </div>
-          <div class="form-title" id="login-title">Welcome back</div>
-          <div class="form-sub" id="login-sub">Sign in to your Medcore clinic account</div>
+          <div class="form-title" id="login-title" data-langId="welcome-back">Welcome back</div>
+          <div class="form-sub" id="login-sub" data-langId="login-msg">Sign in to your Medcore clinic account</div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-email">Email Address
+            <label class="form-label" id="lbl-email">
+              <div data-langId="email-address">Email Address</div>
 
               <div class="input-wrap">
                 <span class="input-icon">
@@ -110,7 +117,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-pass" for="login-pass">Password
+            <label class="form-label" id="lbl-pass" for="login-pass" data-langId="password">Password
             </label>
 
             <div class="input-wrap">
@@ -130,15 +137,17 @@
             <div class="err-msg" id="err-login-pass">Password is required</div>
           </div>
 
-          <div class="forgot-link"><a class="form-link" id="forgot-link">Forgot password?</a></div>
+          <div class="forgot-link"><a class="form-link" id="forgot-link" data-langId="forgot-password">Forgot
+              password?</a></div>
 
           <button class="btn-submit" id="btn-login" onclick="handleLogin()">
-            <span class="btn-text" id="login-btn-text">Sign In</span>
+            <span class="btn-text" id="login-btn-text" data-langId="signin">Sign In</span>
           </button>
 
           <div class="form-footer">
-            <span id="no-account-text">Don't have an account?</span>
-            <a class="form-link" onclick="switchTabByName('register')" id="go-register"> Create one</a>
+            <span id="no-account-text" data-langId="no-account">Don't have an account?</span>
+            <a class="form-link" onclick="switchTabByName('register')" id="go-register" data-langId="create-account">
+              Create one</a>
           </div>
         </div>
 
@@ -151,14 +160,16 @@
               <line x1="19" y1="8" x2="19" y2="14" />
               <line x1="22" y1="11" x2="16" y2="11" />
             </svg>
-            <span id="badge-reg">New Account</span>
+            <span id="badge-reg" data-langId="new-account">New Account</span>
           </div>
-          <div class="form-title" id="reg-title">Create your account</div>
-          <div class="form-sub" id="reg-sub">Join Medcore and manage your clinic smarter</div>
+          <div class="form-title" id="reg-title" data-langId="create-account">Create your account</div>
+          <div class="form-sub" id="reg-sub" data-langId="singup-msg">Join Medcore and manage your clinic smarter</div>
 
           <div class="form-grid">
             <div class="form-group">
-              <label class="form-label" id="lbl-fname">First Name
+              <label class="form-label" id="lbl-fname">
+                <div data-langId="first-name">First Name</div>
+
                 <div class="input-wrap">
                   <span class="input-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                       stroke="currentColor" stroke-width="2">
@@ -170,7 +181,9 @@
               </label>
             </div>
             <div class="form-group">
-              <label class="form-label" id="lbl-lname">Last Name
+              <label class="form-label" id="lbl-lname">
+                <div data-langId="last-name">Last Name</div>
+
                 <div class="input-wrap">
                   <span class="input-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
                       stroke="currentColor" stroke-width="2">
@@ -184,7 +197,8 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-regemail">Email Address
+            <label class="form-label" id="lbl-regemail">
+              <div data-langId="email-address">Email Address</div>
               <div class="input-wrap">
                 <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2">
@@ -194,11 +208,12 @@
                 <input class="form-input" type="email" id="reg-email" placeholder="doctor@clinic.com">
               </div>
             </label>
-            <div class="err-msg" id="err-reg-email">Please enter a valid email</div>
+            <div class="err-msg" id="err-reg-email" data-langId="invalid-email">Please enter a valid email</div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-clinic">Clinic / Hospital Name
+            <label class="form-label" id="lbl-clinic">
+              <div data-langId="clinic-hospital-name">Clinic / Hospital Name</div>
               <div class="input-wrap">
                 <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
                     stroke="currentColor" stroke-width="2">
@@ -211,7 +226,7 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-regpass" for="reg-pass">Password
+            <label class="form-label" id="lbl-regpass" for="reg-pass" data-langId="password">Password
             </label>
             <div class="input-wrap">
               <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -241,18 +256,22 @@
           </div>
 
           <div class="check-row">
-            <label id="terms-label">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+            <label id="terms-label" data-langId="terms-conditions">
+              <div data-langId="i-agree">I agree to the</div>
+              <a href="#" data-langId="terms-service">Terms of Service</a>
+              <div data-langId="and">and</div>
+              <a href="#" data-langId="privacy-policy">Privacy Policy</a>
               <input type="checkbox" id="terms-check">
             </label>
           </div>
 
           <button class="btn-submit" id="btn-register" onclick="handleRegister()">
-            <span class="btn-text" id="reg-btn-text">Create Account</span>
+            <span class="btn-text" id="reg-btn-text" data-langId="create-account">Create Account</span>
           </button>
 
           <div class="form-footer">
-            <span id="have-account-text">Already have an account?</span>
-            <a class="form-link" onclick="switchTabByName('login')" id="go-login"> Sign in</a>
+            <span id="have-account-text" data-langId="have-account">Already have an account?</span>
+            <a class="form-link" onclick="switchTabByName('login')" id="go-login" data-langId="signin"> Sign in</a>
           </div>
         </div>
 

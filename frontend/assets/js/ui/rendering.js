@@ -309,7 +309,6 @@ export function renderHomePatients(list) {
     tb.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 40px; color: var(--muted)">No patients found.</td></tr>`;
     return;
   }
-  return;
   const sliced = list.slice(0, 3);
   syncList(tb, sliced, {
     getKey: (p) => p.id,

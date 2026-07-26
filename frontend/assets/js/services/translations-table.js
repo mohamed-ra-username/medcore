@@ -2,7 +2,8 @@ export const T = {
   en: {
     "dir": "ltr",
     "langBtn": "العربية",
-
+    "and": "and",
+    "i-agree": "I agree to the",
     // Sidebar Navigation
     "home": "Home",
     "patients": "Patients",
@@ -16,9 +17,17 @@ export const T = {
     "reports": "Reports",
     "lbl-sys": "System",
     "settings": "Settings",
-    "su-name": "Dr. Ahmed",
-    "su-role": "Administrator",
+    "logout": "Log Out",
+    "signin": "Sign In",
+    "clear-notifs": "Clear Notifications",
+    "create-account": "Create Account",
+    "forgot-password": "Forgot Password",
 
+    "welcome-back": "Welcome Back!",
+    "secure-access": "SECURE ACCESS",
+    "clinic-hospital-name": "Clinic / Hospital Name",
+    "login-msg": "Sign in to your Medcore clinic account",
+    "singup-msg": "Create your Medcore clinic account",
     // Dashboard Home
     "home-title": "Dashboard Overview",
     "home-addbtn": "New Patient",
@@ -156,8 +165,28 @@ export const T = {
     "lbl-time": "Time",
     "lbl-type": "Type",
 
+    "privacy-policy": "Privacy Policy", "terms-service": "Terms of Service",
     // extra
     "edit": "Edit", "delete": "Delete", "save": "Save", "cancel": "Cancel",
+
+    // input fields
+    "password": "Password",
+    "email-address": "Email Address",
+    "no-account": "Don't have an account?",
+    "have-account": "Already have an account?",
+    "first-name": "First Name", "last-name": "Last Name",
+
+    // password validation messages
+    "invalid-email": "Please enter a valid email",
+    "invalid-pass": "Password must be at least 8 characters",
+    "invalid-nid": "Please enter a valid National ID",
+    "invalid-phone": "Please enter a valid phone number",
+    "invalid-age": "Please enter a valid age",
+    "invalid-date": "Please enter a valid date",
+    "invalid-amount": "Please enter a valid amount",
+    "invalid-name": "Please enter a valid name",
+    "invalid-insurance": "Please select an insurance company",
+    "invalid-doctor": "Please select a doctor",
 
     // Values used dynamically inside Javascript loops
     "chips": { "active": "Active", "done": "Done", "pending": "Pending", "approved": "Approved", "rejected": "Rejected", "expiring": "Expiring" },
@@ -168,6 +197,8 @@ export const T = {
   ar: {
     "dir": "rtl",
     "langBtn": "English",
+    "and": "و",
+    "i-agree": "أوافق على",
 
     // Sidebar Navigation
     "home": "الرئيسية",
@@ -182,10 +213,19 @@ export const T = {
     "reports": "التقارير",
     "lbl-sys": "النظام",
     "settings": "الإعدادات",
-    "su-name": "د. أحمد",
-    "su-role": "مدير النظام",
+    "logout": "تسجيل الخروج",
+    "signin": "تسجيل الدخول",
+    "clear-notifs": "مسح الإشعارات",
+    "create-account": "إنشاء حساب",
+    "forgot-password": "نسيت كلمة المرور",
 
     // Dashboard Home
+    "welcome-back": "مرحباً بعودتك!",
+    "secure-access": "الوصول الآمن",
+    "clinic-hospital-name": "اسم العيادة / المستشفى",
+    "login-msg": "سجّل الدخول إلى حساب عيادة Medcore الخاص بك",
+    "singup-msg": "أنشئ حساب عيادة Medcore الخاص بك",
+
     "home-title": "نظرة عامة على المؤشرات",
     "home-addbtn": "مريض جديد",
     "s1": "إجمالي المرضى",
@@ -321,10 +361,27 @@ export const T = {
     "lbl-schedule": "الجدول",
     "lbl-time": "الوقت",
     "lbl-type": "نوع الزيارة",
+    "new-account": "حساب جديد",
+    "have-account": "هل لديك حساب؟",
+    "no-account": "ليس لديك حساب؟",
+    "first-name": "الاسم الأول", "last-name": "اسم العائلة",
+    "email-address": "البريد الإلكتروني",
+    "password": "كلمة المرور",
 
     // extra
+    "privacy-policy": "سياسة الخصوصية", "terms-service": "شروط الخدمة",
     "edit": "تعديل", "delete": "حذف", "save": "حفظ", "cancel": "إلغاء",
-
+    // password validation messages
+    "invalid-email": "الرجاء إدخال بريد إلكتروني صحيح",
+    "invalid-pass": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
+    "invalid-nid": "الرجاء إدخال رقم قومي صحيح",
+    "invalid-phone": "الرجاء إدخال رقم هاتف صحيح",
+    "invalid-age": "الرجاء إدخال عمر صحيح",
+    "invalid-date": "الرجاء إدخال تاريخ صحيح",
+    "invalid-amount": "الرجاء إدخال مبلغ صحيح",
+    "invalid-name": "الرجاء إدخال اسم صحيح",
+    "invalid-insurance": "الرجاء اختيار جهة التأمين",
+    "invalid-doctor": "الرجاء اختيار طبيب",
     // Values used dynamically inside Javascript loops
     "chips": { "active": "نشط", "done": "مكتمل", "pending": "انتظار", "approved": "معتمد", "rejected": "مرفوض", "expiring": "ينتهي قريباً" },
     "approve": "اعتماد", "reject": "رفض", "view": "عرض",

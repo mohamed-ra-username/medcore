@@ -321,7 +321,13 @@ body {
   position: relative
 }
 
+.unselectable {
+  user-select: none
+
+}
+
 .form-label {
+  user-select: none;
   display: block;
   font-size: 12px;
   font-weight: 600;

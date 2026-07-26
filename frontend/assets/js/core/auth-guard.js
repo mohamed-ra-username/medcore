@@ -2,10 +2,10 @@
     const token = localStorage.getItem("token");
     const isLoginPage = window.location.pathname.endsWith("login.html");
 
-    console.log("Auth Guard Check:", { 
-        hasToken: !!token, 
-        isLoginPage, 
-        path: window.location.pathname 
+    console.log("Auth Guard Check:", {
+        hasToken: !!token,
+        isLoginPage,
+        path: window.location.pathname
     });
 
     if (!token && !isLoginPage) {

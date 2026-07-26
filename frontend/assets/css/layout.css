@@ -941,7 +941,10 @@ body.edit-mode-active .clickable-row:hover {
   position: absolute;
   position-anchor: --notifications-button;
   position-area: bottom span-left;
-
+}
+[dir=rtl] #notifications-menu{
+  position-area: bottom span-right;
+  direction: ltr;
 }
 /* #notifications-list>span{
 

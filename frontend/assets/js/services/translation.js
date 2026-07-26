@@ -1,4 +1,4 @@
-import { T } from './lang/home.js';
+import { T } from './translations-table.js';
 import { Utils } from '../core/utils.js';
 
 // --- OPTIMIZED TRANSLATION ENGINE ---
