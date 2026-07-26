@@ -1,4 +1,4 @@
-import { T } from './translations-table.js';
+import { T } from './lang/home.js';
 import { Utils } from '../core/utils.js';
 
 // --- OPTIMIZED TRANSLATION ENGINE ---
@@ -25,14 +25,15 @@ export function applyLang() {
     if (!key) return;
 
     const translation = dictionary[key];
-    if (translation === undefined) return;
+    if (translation === undefined) {
+      console.assert(false, `Missing translation for key: ${key}`);
+      return;
+    }
 
     const tag = el.tagName.toUpperCase();
 
     if (tag === 'INPUT' || tag === 'TEXTAREA') {
       el.placeholder = translation;
-    } else if (tag === 'OPTION') {
-      el.textContent = translation;
     } else {
       el.textContent = translation;
     }
@@ -43,30 +44,30 @@ export function applyLang() {
   });
 
   // --- DOM-BASED DYNAMIC TRANSLATION ---
-  
+
   // 1. Numbers (Cards, Badges, Table Cells)
   document.querySelectorAll('.stat-val, .sb-val, .badge, .dyn-num').forEach(el => {
     const rawData = el.getAttribute('data-value');
-    if (!rawData || rawData === "." || rawData === "-" || rawData === "N/A") return; 
-    
+    if (!rawData || rawData === "." || rawData === "-" || rawData === "N/A") return;
+
     const rawNumber = parseInt(rawData, 10);
     if (!isNaN(rawNumber)) {
-        el.textContent = Utils.formatNumber(rawNumber);
+      el.textContent = Utils.formatNumber(rawNumber);
     }
   });
 
   // 2. Dates (Table Cells)
   document.querySelectorAll('.dyn-date').forEach(el => {
-      const rawDate = el.getAttribute('data-value');
-      if (rawDate && rawDate !== "." && rawDate !== "-" && rawDate !== "N/A") {
-          el.textContent = Utils.formatDate(rawDate);
-      }
+    const rawDate = el.getAttribute('data-value');
+    if (rawDate && rawDate !== "." && rawDate !== "-" && rawDate !== "N/A") {
+      el.textContent = Utils.formatDate(rawDate);
+    }
   });
 
   // 3. Bilingual Text (Names, Roles)
   document.querySelectorAll('.dyn-text').forEach(el => {
-      const text = el.getAttribute(`data-${Utils.lang}`);
-      if (text) el.textContent = text;
+    const text = el.getAttribute(`data-${Utils.lang}`);
+    if (text) el.textContent = text;
   });
 }
 
@@ -74,7 +75,7 @@ export function toggleLang() {
   // 1. Flip Language & Save
   const newLocale = Utils.lang === "en" ? "ar-EG" : "en-US";
   localStorage.setItem("locale", newLocale);
-  
+
   // 2. DOM-Based Translation (No Re-renders needed!)
   applyLang();
 }

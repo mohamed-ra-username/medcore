@@ -304,10 +304,12 @@ export function renderHomePatients(list) {
   if (!Array.isArray(list)) return;
   const tb = document.getElementById("home-tbody");
   if (!tb) return;
+  tb.replaceChildren(); // Clear existing rows
   if (list.length === 0) {
     tb.innerHTML = `<tr><td colspan="6" style="text-align:center; padding: 40px; color: var(--muted)">No patients found.</td></tr>`;
     return;
   }
+  return;
   const sliced = list.slice(0, 3);
   syncList(tb, sliced, {
     getKey: (p) => p.id,

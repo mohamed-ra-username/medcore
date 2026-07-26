@@ -21,7 +21,6 @@ export const T = {
 
     // Dashboard Home
     "home-title": "Dashboard Overview",
-    "home-sub": "Monday, 5 May 2026",
     "home-addbtn": "New Patient",
     "s1": "Total Patients",
     "s1t": "↑ 12% this month",
@@ -157,6 +156,9 @@ export const T = {
     "lbl-time": "Time",
     "lbl-type": "Type",
 
+    // extra
+    "edit": "Edit", "delete": "Delete", "save": "Save", "cancel": "Cancel",
+
     // Values used dynamically inside Javascript loops
     "chips": { "active": "Active", "done": "Done", "pending": "Pending", "approved": "Approved", "rejected": "Rejected", "expiring": "Expiring" },
     "approve": "Approve", "reject": "Reject", "view": "View",
@@ -176,7 +178,7 @@ export const T = {
     "claims": "المطالبات",
     "approvals": "مراجعة الموافقات",
     "lbl-finance": "المالية",
-    "billing": "الفوترة والمدفوعات", 
+    "billing": "الفوترة والمدفوعات",
     "reports": "التقارير",
     "lbl-sys": "النظام",
     "settings": "الإعدادات",
@@ -184,8 +186,7 @@ export const T = {
     "su-role": "مدير النظام",
 
     // Dashboard Home
-    "home-title": "نظرة عامة على المؤشرات", 
-    "home-sub": "الاثنين، 5 مايو 2026",
+    "home-title": "نظرة عامة على المؤشرات",
     "home-addbtn": "مريض جديد",
     "s1": "إجمالي المرضى",
     "s1t": "↑ 12% هذا الشهر",
@@ -214,7 +215,7 @@ export const T = {
     "claims-sub": "مراجعة واعتماد المطالبات التأمينية",
     "claims-addbtn": "مطالبة جديدة",
     "c-pending-lbl": "قيد الانتظار",
-    "c-approved-lbl": "معتمدة", 
+    "c-approved-lbl": "معتمدة",
     "c-rejected-lbl": "مرفوضة",
     "c-amount-lbl": "إجمالي ج.م",
     "claims-card-title": "سجل المطالبات",
@@ -227,7 +228,7 @@ export const T = {
     "appr-title": "مراجعة الموافقات",
     "appr-sub": "تفويضات قيد الانتظار من شركات التأمين",
     "appr-card-title": "الموافقات المعلقة",
-    "appr-approve-all": "✓ اعتماد الكل", 
+    "appr-approve-all": "✓ اعتماد الكل",
     "appr-search": "بحث بالمرجع...",
 
     // Patients & Appointments
@@ -258,7 +259,7 @@ export const T = {
     "m-coname": "اسم الشركة",
     "m-costart": "تاريخ بدء العقد",
     "m-coend": "تاريخ انتهاء العقد",
-    "m-colimit": "سقف التغطية (ج.م)", 
+    "m-colimit": "سقف التغطية (ج.م)",
     "m-cocontact": "مسؤول التواصل",
     "m-cancel": "إلغاء",
     "m-save": "حفظ بيانات الشركة",
@@ -308,11 +309,11 @@ export const T = {
     "lbl-date": "التاريخ",
     "lbl-status": "الحالة",
     "lbl-claim-number": "رقم المطالبة",
-    "lbl-insurance-co": "الجهة الضامنة", 
+    "lbl-insurance-co": "الجهة الضامنة",
     "lbl-amount": "المبلغ (ج.م)",
     "lbl-action": "إجراء",
     "lbl-ref-number": "المرجع",
-    "lbl-procedure": "الخدمة الطبية", 
+    "lbl-procedure": "الخدمة الطبية",
     "lbl-requested": "تاريخ الطلب",
     "lbl-currency": "ج.م",
     "lbl-phone": "رقم التواصل",
@@ -321,9 +322,13 @@ export const T = {
     "lbl-time": "الوقت",
     "lbl-type": "نوع الزيارة",
 
+    // extra
+    "edit": "تعديل", "delete": "حذف", "save": "حفظ", "cancel": "إلغاء",
+
     // Values used dynamically inside Javascript loops
     "chips": { "active": "نشط", "done": "مكتمل", "pending": "انتظار", "approved": "معتمد", "rejected": "مرفوض", "expiring": "ينتهي قريباً" },
     "approve": "اعتماد", "reject": "رفض", "view": "عرض",
     "claims": "مطالبات", "expires": "صلاحية", "limit": "السقف (ج.م)", "noPending": "لا توجد موافقات معلقة"
+
   }
 };

@@ -173,6 +173,12 @@ async function updateDashboardStatistics(st) {
   }
 }
 
+function setValueAndText(el, val) {
+  if (!el) return;
+  el.dataset.value = val;
+  el.textContent = Utils.formatNumber(val);
+}
+
 export function recalculateStats() {
   const patients = Medcore.state.patients;
   const appts = Medcore.state.appts;
@@ -184,29 +190,29 @@ export function recalculateStats() {
   if (patients !== undefined && patients !== null) {
     const activePatients = patients.filter(p => p.status === "active").length;
     const el = document.getElementById("stat-patients");
-    if (el) el.textContent = Utils.formatNumber(activePatients);
-    
+    setValueAndText(el, activePatients);
+
     update_badge("patients-badge", activePatients);
   }
 
   if (appts !== undefined && appts !== null) {
     const activeAppts = appts.filter(a => a.status === "active").length;
     const el = document.getElementById("stat-appts");
-    if (el) el.textContent = Utils.formatNumber(activeAppts);
-    
+    setValueAndText(el, activeAppts);
+
     update_badge("appointments-badge", activeAppts);
   }
 
   if (claims !== undefined && claims !== null) {
     const pendingClaims = claims.filter(c => c.status === "pending").length;
     const el = document.getElementById("stat-claims");
-    if (el) el.textContent = Utils.formatNumber(pendingClaims);
-    
+    setValueAndText(el, pendingClaims);
+
     const approvedClaims = claims.filter(c => c.status === "approved");
     const revenue = approvedClaims.reduce((sum, c) => sum + (parseInt(c.amount) || 0), 0);
     const revEl = document.getElementById("stat-revenue");
-    if (revEl) revEl.textContent = Utils.formatNumber(revenue);
-    
+    setValueAndText(revEl, revenue);
+
     update_badge("claims-badge", pendingClaims);
 
     // Claims Tab Sub-metrics
@@ -222,10 +228,7 @@ export function recalculateStats() {
     };
     for (const [id, val] of Object.entries(mapping)) {
       const el = document.getElementById(id);
-      if (el) {
-        el.setAttribute("data-value", val);
-        el.textContent = Utils.formatNumber(val);
-      }
+      setValueAndText(el, val);
     }
   }
 
@@ -244,10 +247,7 @@ export function recalculateStats() {
     };
     for (const [id, val] of Object.entries(mapping)) {
       const el = document.getElementById(id);
-      if (el) {
-        el.setAttribute("data-value", val);
-        el.textContent = Utils.formatNumber(val);
-      }
+      setValueAndText(el, val);
     }
   }
 

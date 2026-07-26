@@ -68,6 +68,7 @@
 
     <!-- RIGHT AUTH PANEL -->
     <div class="panel-right">
+
       <div class="lang-wrap">
         <button class="lang-btn" onclick="toggleLang()" id="langBtn">🌐 العربية</button>
       </div>
@@ -92,21 +93,26 @@
           <div class="form-sub" id="login-sub">Sign in to your Medcore clinic account</div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-email">Email Address</label>
-            <div class="input-wrap">
-              <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg></span>
-              <input class="form-input" type="email" id="login-email" placeholder="doctor@mail.com"
-                autocomplete="email">
-            </div>
-            <div class="err-msg" id="err-login-email">Please enter a valid email</div>
+            <label class="form-label" id="lbl-email">Email Address
+
+              <div class="input-wrap">
+                <span class="input-icon">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg>
+                </span>
+                <input class="form-input" type="email" id="login-email" placeholder="doctor@mail.com"
+                  autocomplete="email">
+              </div>
+              <div class="err-msg" id="err-login-email">Please enter a valid email</div>
+            </label>
           </div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-pass">Password</label>
+            <label class="form-label" id="lbl-pass" for="login-pass">Password
+            </label>
+
             <div class="input-wrap">
               <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2">
@@ -150,110 +156,63 @@
           <div class="form-title" id="reg-title">Create your account</div>
           <div class="form-sub" id="reg-sub">Join Medcore and manage your clinic smarter</div>
 
-          <!-- Role selector -->
-          <label class="form-label" id="lbl-role" style="margin-bottom:8px">I am a</label>
-          <div class="role-grid" id="role-grid">
-            <label class="role-card selected" onclick="selectRole(this)">
-              <input type="radio" name="role" value="doctor" checked>
-              <div class="role-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-                  <circle cx="12" cy="7" r="4" />
-                </svg></div>
-              <div>
-                <div class="role-label" id="role-doctor">Doctor</div>
-                <div class="role-sub" id="role-doctor-sub">Physician / Specialist</div>
-              </div>
-            </label>
-            <label class="role-card" onclick="selectRole(this)">
-              <input type="radio" name="role" value="admin">
-              <div class="role-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <rect x="2" y="7" width="20" height="14" rx="2" />
-                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
-                </svg></div>
-              <div>
-                <div class="role-label" id="role-admin">Admin</div>
-                <div class="role-sub" id="role-admin-sub">Clinic Manager</div>
-              </div>
-            </label>
-            <label class="role-card" onclick="selectRole(this)">
-              <input type="radio" name="role" value="receptionist">
-              <div class="role-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path
-                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 .8 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                </svg></div>
-              <div>
-                <div class="role-label" id="role-recep">Receptionist</div>
-                <div class="role-sub" id="role-recep-sub">Front Desk</div>
-              </div>
-            </label>
-            <label class="role-card" onclick="selectRole(this)">
-              <input type="radio" name="role" value="nurse">
-              <div class="role-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path d="M12 2L3 7v5c0 5.25 3.75 10.15 9 11.25C17.25 22.15 21 17.25 21 12V7z" />
-                </svg></div>
-              <div>
-                <div class="role-label" id="role-nurse">Nurse</div>
-                <div class="role-sub" id="role-nurse-sub">Medical Staff</div>
-              </div>
-            </label>
-          </div>
-
           <div class="form-grid">
             <div class="form-group">
-              <label class="form-label" id="lbl-fname">First Name</label>
-              <div class="input-wrap">
-                <span class="input-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-                  </svg></span>
-                <input class="form-input" type="text" id="reg-fname" placeholder="Ahmed">
-              </div>
+              <label class="form-label" id="lbl-fname">First Name
+                <div class="input-wrap">
+                  <span class="input-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                    </svg></span>
+                  <input class="form-input" type="text" id="reg-fname" placeholder="Ahmed">
+                </div>
+              </label>
             </div>
             <div class="form-group">
-              <label class="form-label" id="lbl-lname">Last Name</label>
-              <div class="input-wrap">
-                <span class="input-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
-                    stroke="currentColor" stroke-width="2">
-                    <circle cx="12" cy="8" r="4" />
-                    <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
-                  </svg></span>
-                <input class="form-input" type="text" id="reg-lname" placeholder="Hassan">
-              </div>
+              <label class="form-label" id="lbl-lname">Last Name
+                <div class="input-wrap">
+                  <span class="input-icon"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"
+                      stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
+                    </svg></span>
+                  <input class="form-input" type="text" id="reg-lname" placeholder="Hassan">
+                </div>
+              </label>
             </div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-regemail">Email Address</label>
-            <div class="input-wrap">
-              <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-                  <polyline points="22,6 12,13 2,6" />
-                </svg></span>
-              <input class="form-input" type="email" id="reg-email" placeholder="doctor@clinic.com">
-            </div>
+            <label class="form-label" id="lbl-regemail">Email Address
+              <div class="input-wrap">
+                <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
+                  </svg></span>
+                <input class="form-input" type="email" id="reg-email" placeholder="doctor@clinic.com">
+              </div>
+            </label>
             <div class="err-msg" id="err-reg-email">Please enter a valid email</div>
           </div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-clinic">Clinic / Hospital Name</label>
-            <div class="input-wrap">
-              <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                  stroke-width="2">
-                  <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
-                  <polyline points="9,22 9,12 15,12 15,22" />
-                </svg></span>
-              <input class="form-input" type="text" id="reg-clinic" placeholder="Cairo Medical Center">
-            </div>
+            <label class="form-label" id="lbl-clinic">Clinic / Hospital Name
+              <div class="input-wrap">
+                <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9,22 9,12 15,12 15,22" />
+                  </svg></span>
+                <input class="form-input" type="text" id="reg-clinic" placeholder="Cairo Medical Center">
+              </div>
+            </label>
           </div>
 
           <div class="form-group">
-            <label class="form-label" id="lbl-regpass">Password</label>
+            <label class="form-label" id="lbl-regpass" for="reg-pass">Password
+            </label>
             <div class="input-wrap">
               <span class="input-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                   stroke-width="2">
@@ -282,9 +241,9 @@
           </div>
 
           <div class="check-row">
-            <input type="checkbox" id="terms-check">
-            <label for="terms-check" id="terms-label">I agree to the <a href="#">Terms of Service</a> and <a
-                href="#">Privacy Policy</a></label>
+            <label id="terms-label">I agree to the <a href="#">Terms of Service</a> and <a href="#">Privacy Policy</a>
+              <input type="checkbox" id="terms-check">
+            </label>
           </div>
 
           <button class="btn-submit" id="btn-register" onclick="handleRegister()">
@@ -314,6 +273,7 @@
         </div>
 
       </div>
+
     </div>
   </div>
 
